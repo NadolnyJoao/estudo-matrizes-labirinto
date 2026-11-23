@@ -213,13 +213,13 @@ void preencheMatrizCusto(Labirinto *lab, Coordenada2D pos_queijo) {
     for (i = 0; i < lab->h; i++) {
       for (j = 0; lab->w; j++) {
         if (lab->mat[i][j] == cont) {
-          if (lab->mat[i + 1][j] == CAMINHO && lab->mat[i + 1][j] >= lab->h)
+          if (i < lab->h - 1 && lab->mat[i + 1][j] == CAMINHO)
             lab->mat[i + 1][j] = cont++;
-          if (lab->mat[i - 1][j] == CAMINHO && lab->mat[i - 1][j] >= lab->h)
+          if (i < lab->h && lab->mat[i - 1][j] == CAMINHO)
             lab->mat[i - 1][j] = cont++;
-          if (lab->mat[i][j + 1] == CAMINHO && lab->mat[i][j + 1] >= lab->w)
+          if (j > 0 && lab->mat[i][j + 1] == CAMINHO)
             lab->mat[i][j + 1] = cont++;
-          if (lab->mat[i][j - 1] == CAMINHO && lab->mat[i][j - 1] >= lab->w)
+          if (j > 0 && lab->mat[i][j - 1] == CAMINHO)
             lab->mat[i][j - 1] = cont++;
         } else
           entrou = !entrou;
@@ -265,9 +265,12 @@ void imprimeMatriz(int **m, int w, int h) {
  *               número de valores no vetor que contém o caminho).
  *
  * Valor de retorno: o endereço do vetor alocado na função. */
+// TODO: Terminar
 
 Coordenada2D *calculaCaminho(Labirinto *lab, Coordenada2D pos_rato, int *tam) {
-  // TODO: escreva esta função!
+
+  *tam = (int)malloc(lab->mat[pos_rato.x][pos_rato.y] + 1);
+  Coordenada2D *caminho = (tam * sizeof(Coordenada2D))
 }
 
 /*---------------------------------------------------------------------------*/
