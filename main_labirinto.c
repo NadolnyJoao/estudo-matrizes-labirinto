@@ -211,7 +211,7 @@ void preencheMatrizCusto(Labirinto *lab, Coordenada2D pos_queijo) {
 
   while (entrou) {
     for (i = 0; i < lab->h; i++) {
-      for (j = 0; lab->w; j++) {
+      for (j = 0; j < lab->w; j++) {
         if (lab->mat[i][j] == cont) {
           if (i < lab->h - 1 && lab->mat[i + 1][j] == CAMINHO)
             lab->mat[i + 1][j] = cont++;
@@ -268,9 +268,8 @@ void imprimeMatriz(int **m, int w, int h) {
 // TODO: Terminar
 
 Coordenada2D *calculaCaminho(Labirinto *lab, Coordenada2D pos_rato, int *tam) {
-
-  *tam = (int)malloc(lab->mat[pos_rato.x][pos_rato.y] + 1);
-  Coordenada2D *caminho = (tam * sizeof(Coordenada2D))
+  int tam_caminho = lab->mat[pos_rato.x][pos_rato.y];
+  Coordenada2D *caminho = malloc(tam_caminho * sizeof(Coordenada2D));
 }
 
 /*---------------------------------------------------------------------------*/
