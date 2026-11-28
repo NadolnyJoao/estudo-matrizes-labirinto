@@ -268,8 +268,38 @@ void imprimeMatriz(int **m, int w, int h) {
 // TODO: Terminar
 
 Coordenada2D *calculaCaminho(Labirinto *lab, Coordenada2D pos_rato, int *tam) {
-  int tam_caminho = lab->mat[pos_rato.x][pos_rato.y];
-  Coordenada2D *caminho = malloc(tam_caminho * sizeof(Coordenada2D));
+  int distancia = lab->mat[pos_rato.y][pos_rato.x];
+  int ratoLoc = lab->mat[pos_rato.y][pos_rato.x];
+  Coordenada2D ratoAtual = pos_rato;
+  *tam = 0;
+  if (distancia < 0)
+    return NULL;
+
+  Coordenada2D *caminho = malloc((distancia + 1) * sizeof *caminho);
+  if (caminho == NULL)
+    return NULL;
+
+  *tam = distancia + 1;
+  caminho[0] = ratoAtual;
+  for (int i = 1; i < *tam; i++) {
+    int custoAtual = lab->mat[ratoAtual.y][ratoAtual.x];
+    if (ratoAtual.y > 0 &&
+        lab->mat[ratoAtual.y - 1][ratoAtual.x] == custoAtual - 1) {
+      ratoAtual.y--;
+    } else if (ratoAtual.y < lab->h - 1 &&
+               lab->mat[ratoAtual.y + 1][ratoAtual.x] == custoAtual - 1) {
+      ratoAtual.y++;
+    } else if (ratoAtual.x > 0 &&
+               lab->mat[ratoAtual.y][ratoAtual.x - 1] == custoAtual - 1) {
+      ratoAtual.x--;
+    } else if (ratoAtual.x < lab->w - 1 &&
+               lab->mat[ratoAtual.y][ratoAtual.x + 1] == custoAtual - 1) {
+      ratoAtual.x++;
+    }
+    caminho[i] = ratoAtual;
+  }
+
+  return caminho;
 }
 
 /*---------------------------------------------------------------------------*/
