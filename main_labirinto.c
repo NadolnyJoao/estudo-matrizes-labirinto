@@ -269,7 +269,6 @@ void imprimeMatriz(int **m, int w, int h) {
 // TODO: Terminar
 
 Coordenada2D *calculaCaminho(Labirinto *lab, Coordenada2D pos_rato, int *tam) {
-<<<<<<< HEAD
   int distancia = lab->mat[pos_rato.y][pos_rato.x];
   int ratoLoc = lab->mat[pos_rato.y][pos_rato.x];
   Coordenada2D ratoAtual = pos_rato;
@@ -302,11 +301,6 @@ Coordenada2D *calculaCaminho(Labirinto *lab, Coordenada2D pos_rato, int *tam) {
   }
 
   return caminho;
-=======
-
-  *tam = (int)malloc(lab->mat[pos_rato.x][pos_rato.y] + 1);
-  Coordenada2D *caminho = (tam * sizeof(Coordenada2D))
->>>>>>> origin/main
 }
 
 /*---------------------------------------------------------------------------*/
